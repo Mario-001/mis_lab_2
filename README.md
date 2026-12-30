@@ -1,17 +1,15 @@
-# lab_2_mis
+# Рецепти - TheMealDB - 236060
 
-A new Flutter project.
+Лабораториска вежба 2 по предметот **Мобилни информациски системи**
 
-## Getting Started
+## Функционалности
+- **Листа на категории:** Приказ на сите категории на јадења во картички со слика, име и краток опис, со можност за пребарување по име.
+- **Јадења по категорија:** Клик на категорија отвора нов екран со сите јадења од таа категорија во grid layout и опција за пребарување.
+- **Детали за рецепт:** Клик на јадење отвора детален приказ со слика, име, состојки со мерки, инструкции за подготовка и YouTube линк (ако постои).
+- **Рандом рецепт на денот:** Копче во `AppBar` кое директно вчитува и прикажува рандом рецепт со сите детали.
 
-This project is a starting point for a Flutter application.
+## Изглед на апликацијата
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Категории | Јадења по категорија | Детали за рецепт |
+| :---: | :---: | :---: |
+| <img src="Screenshot%202026-12-30%20163238.png" width="280" alt="Категории"/> | <img src="Screenshot%202026-12-30%20163253.png" width="280" alt="Јадења по категорија"/> | <img src="Screenshot%202026-12-30%20163301.png" width="280" alt="Детали за рецепт"/> |
