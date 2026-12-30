@@ -1,6 +1,10 @@
 import 'dart:io';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'firebase_options.dart';
 import 'screens/categories_screen.dart';
+import 'services/favorites_service.dart';
+import 'services/notification_service.dart';
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -11,8 +15,16 @@ class MyHttpOverrides extends HttpOverrides {
   }
 }
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = MyHttpOverrides();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await FavoritesService.instance.init();
+  await NotificationService.instance.init();
+
   runApp(const MyApp());
 }
 

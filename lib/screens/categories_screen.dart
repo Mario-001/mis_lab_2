@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/meal_api_service.dart';
 import '../widgets/category_card.dart';
+import 'favorites_screen.dart';
 import 'meal_detail_screen.dart';
 import 'meals_screen.dart';
 
@@ -44,9 +45,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   }
 
   void _filterCategories(String query) {
+    final lower = query.toLowerCase();
     setState(() {
       _filteredCategories = _allCategories
-          .where((c) => c.name.toLowerCase().contains(query.toLowerCase()))
+          .where((cat) => cat.name.toLowerCase().contains(lower))
           .toList();
     });
   }
@@ -58,13 +60,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => MealDetailScreen(mealId: meal.id, preloadedMeal: meal),
+          builder: (_) => MealDetailScreen(mealId: meal.id),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Грешка: $e')),
+        SnackBar(content: Text('Грешка при вчитување рандом рецепт: $e')),
       );
     }
   }
@@ -82,8 +84,18 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: const Text('Категории на рецепти'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Омилени рецепти',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+              );
+            },
+          ),
+          IconButton(
             icon: const Icon(Icons.shuffle),
-            tooltip: 'Рандом рецепт на денот',
+            tooltip: 'Рандом рецепт',
             onPressed: _openRandomMeal,
           ),
         ],
@@ -91,7 +103,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(12.0),
             child: TextField(
               controller: _searchController,
               onChanged: _filterCategories,
@@ -99,7 +111,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 hintText: 'Пребарај категорија...',
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
@@ -110,6 +122,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 : _error != null
                 ? Center(child: Text(_error!))
                 : ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               itemCount: _filteredCategories.length,
               itemBuilder: (context, index) {
                 final category = _filteredCategories[index];
@@ -133,4 +146,3 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     );
   }
 }
-

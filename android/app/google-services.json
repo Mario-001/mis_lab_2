@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "449583559228",
+    "project_id": "financeplanner-6d4d9",
+    "storage_bucket": "financeplanner-6d4d9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:449583559228:android:06dfc53126c9fc08b74939",
+        "android_client_info": {
+          "package_name": "com.example.lab_2_mis"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAqBpUfqDojOtucQjC1hs4Aid0W8cd-3sw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
